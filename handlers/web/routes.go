@@ -4,8 +4,8 @@ import (
 	"net/http"
 )
 
-// NewWebHandler는 웹 페이지 관련 라우팅을 설정하여 반환합니다.
-func NewWebHandler() http.Handler {
+// WebHandler는 웹 페이지 관련 라우팅을 설정하여 반환합니다.
+func WebHandler() http.Handler {
 	mux := http.NewServeMux()
 
 	// 웹 페이지 핸들러 등록

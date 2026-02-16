@@ -25,7 +25,7 @@ func main() {
 	}
 
 	// 라우터 초기화 (handlers 패키지에서 통합 관리)
-	mux := handlers.NewHandler()
+	mux := handlers.Handler()
 
 	// 핸들러 설정 (디버그 모드일 경우 로깅 미들웨어 추가)
 	var handler http.Handler = mux

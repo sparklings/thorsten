@@ -5,8 +5,8 @@ import (
 	"net/http"
 )
 
-// NewGatewayHandler는 API 관련 라우팅을 설정하여 반환합니다.
-func NewGatewayHandler() http.Handler {
+// GatewayHandler는 API 관련 라우팅을 설정하여 반환합니다.
+func GatewayHandler() http.Handler {
 	mux := http.NewServeMux()
 
 	// API 핸들러 등록 (예시)

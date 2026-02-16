@@ -8,8 +8,8 @@ import (
 	"time"
 )
 
-// NewHandler는 전체 애플리케이션의 라우팅 설정을 통합하여 반환합니다.
-func NewHandler() http.Handler {
+// Handler는 전체 애플리케이션의 라우팅 설정을 통합하여 반환합니다.
+func Handler() http.Handler {
 	mux := http.NewServeMux()
 
 	// 1. 정적 파일 서빙 (/assets/...)
@@ -20,11 +20,11 @@ func NewHandler() http.Handler {
 
 	// 2. WEB 라우팅 등록
 	// "/" 경로에 대한 처리는 web 패키지의 핸들러를 사용
-	webMux := web.NewWebHandler()
+	webMux := web.WebHandler()
 	
 	// 3. API 라우팅 등록 
 	// /api/ 경로로 들어오는 모든 요청은 api 패키지로 위임
-	apiMux := api.NewGatewayHandler()
+	apiMux := api.GatewayHandler()
 	mux.Handle("/api/", http.StripPrefix("/api", apiMux))
 
 	// 메인 라우팅 로직
